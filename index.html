@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-сынып: Беттік керілу. Капиллярлық құбылыстар</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#1e293b;
+      --muted:#64748b;
+      --line:#dbe3ef;
+      --blue:#2563eb;
+      --cyan:#06b6d4;
+      --green:#16a34a;
+      --amber:#d97706;
+      --red:#dc2626;
+      --soft:#eef5ff;
+      --shadow:0 10px 24px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, Arial, sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#f8fbff 0%, #f4f7fb 100%);
+    }
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:18px 14px 34px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero{
+      padding:18px 20px;
+      margin-bottom:14px;
+    }
+    h1{font-size:30px; margin:0 0 10px; line-height:1.18}
+    .goal{color:var(--muted); margin:0 0 10px; line-height:1.5}
+    .hintline{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:10px 14px; border-radius:999px; background:var(--soft);
+      color:#0f4aa3; font-weight:700; font-size:14px;
+    }
+    .toolbar{
+      display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center;
+      padding:14px; margin-bottom:14px;
+    }
+    .mode-group,.mini-group{display:flex; flex-wrap:wrap; gap:8px}
+    button, select, input[type="range"], textarea{
+      font:inherit;
+    }
+    .btn{
+      border:none; border-radius:12px; cursor:pointer;
+      padding:11px 14px; background:#edf3ff; color:#1149aa; font-weight:700;
+      transition:.18s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--blue); color:#fff}
+    .btn.green{background:var(--green); color:#fff}
+    .btn.orange{background:var(--amber); color:#fff}
+    .btn.ghost{background:#fff; border:1px solid var(--line); color:var(--ink)}
+    .btn.active{background:#dce8ff; outline:2px solid #9bc0ff}
+    .toggle-pill{
+      display:inline-flex; align-items:center; gap:8px; padding:10px 12px;
+      border-radius:999px; background:#fff; border:1px solid var(--line); font-weight:700;
+    }
+    .main{
+      display:grid; grid-template-columns:1.35fr .95fr; gap:14px; margin-bottom:14px;
+    }
+    .visual-card{padding:14px}
+    .panel-card{padding:14px}
+    .visual-head{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:8px}
+    .sub{color:var(--muted); font-size:14px}
+    canvas{
+      width:100%; max-width:100%; height:auto; display:block; border-radius:16px;
+      background:linear-gradient(180deg,#fbfdff 0%, #f6faff 100%);
+      border:1px solid var(--line);
+    }
+    .panel-title{font-size:18px; margin:0 0 10px}
+    .controls{display:grid; gap:12px}
+    .control-box{
+      border:1px solid var(--line); border-radius:16px; padding:12px; background:#fbfdff;
+    }
+    .control-box h3{font-size:15px; margin:0 0 10px}
+    .field{display:grid; gap:6px; margin-bottom:10px}
+    label{font-size:14px; font-weight:700}
+    select, textarea{
+      width:100%; padding:10px 12px; border-radius:12px; border:1px solid #cdd8e7;
+      background:#fff; color:var(--ink);
+    }
+    textarea{min-height:76px; resize:vertical}
+    .range-row{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center}
+    .range-row output{font-weight:700; color:#0f4aa3; min-width:66px; text-align:right}
+    .small-note{font-size:13px; color:var(--muted); line-height:1.45}
+    .chip{
+      display:inline-flex; align-items:center; padding:8px 10px; border-radius:999px;
+      background:#eff6ff; color:#0f4aa3; font-weight:700; font-size:13px; margin:3px 6px 0 0;
+    }
+    .indicator{
+      display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center;
+      margin-top:10px;
+    }
+    .bar{height:14px; background:#e7eef9; border-radius:999px; overflow:hidden; border:1px solid #d3def0}
+    .fill{height:100%; width:0%; background:linear-gradient(90deg,#60a5fa,#2563eb); transition:.25s}
+    .info-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:10px}
+    .info-box{padding:10px; border:1px solid var(--line); border-radius:14px; background:#fff}
+    .info-label{font-size:12px; color:var(--muted)}
+    .info-value{font-size:18px; font-weight:800; margin-top:4px}
+    .hidden{display:none !important}
+    .teacher-box{
+      margin-top:12px; border:1px dashed #8fb8ff; background:#f4f8ff; border-radius:16px; padding:12px;
+    }
+    .section{margin-bottom:14px; padding:14px}
+    .section h2{font-size:22px; margin:0 0 12px}
+    .tasks{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .task{
+      border:1px solid var(--line); border-radius:16px; padding:12px; background:#fff;
+    }
+    .task h3{margin:0 0 8px; font-size:17px}
+    .feedback{
+      margin-top:10px; min-height:22px; font-size:14px; font-weight:700;
+    }
+    .ok{color:var(--green)}
+    .warn{color:var(--amber)}
+    .bad{color:var(--red)}
+    .apps-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    .app-card{
+      border:1px solid var(--line); border-radius:16px; padding:12px; background:#fff;
+      display:grid; gap:8px;
+    }
+    .app-icon{
+      width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+      background:#eef5ff; font-size:24px;
+    }
+    .mini-select{padding:9px 10px; border-radius:10px; border:1px solid #cdd8e7; background:#fff}
+    table{
+      width:100%; border-collapse:collapse; background:#fff; border-radius:16px; overflow:hidden;
+      border:1px solid var(--line);
+    }
+    th,td{padding:10px 8px; border-bottom:1px solid #e8eef7; text-align:left; vertical-align:top; font-size:14px}
+    th{background:#f5f9ff; font-size:13px; letter-spacing:.02em; color:#33506f}
+    tr:last-child td{border-bottom:none}
+    .final-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .result-box{
+      padding:14px; border-radius:16px; background:linear-gradient(180deg,#fbfdff,#f4f8ff); border:1px solid var(--line);
+    }
+    .result-big{font-size:38px; font-weight:800; color:#1149aa; line-height:1}
+    .result-list{margin:8px 0 0; color:var(--muted); line-height:1.55}
+    .footer-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .inline{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .muted{color:var(--muted)}
+
+    @media (max-width: 980px){
+      .main,.final-grid,.tasks,.apps-grid{grid-template-columns:1fr}
+      .toolbar{grid-template-columns:1fr}
+      h1{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero card">
+      <h1>Беттік керілу. Капиллярлық құбылыстар</h1>
+      <p class="goal"><strong>Оқу мақсаты 7.2.3.9:</strong> беттік керілу мен капиллярлық құбылыстың күнделікті өмірде және техникада қолданылуына мысалдар келтіру, оны қарапайым дәлелмен түсіндіру.</p>
+      <div class="hintline">Бақыла — салыстыр — өмірмен байланыстыр — дәлелде</div>
+    </section>
+
+    <section class="toolbar card">
+      <div class="mode-group">
+        <button class="btn active" data-mode="surface">Беттік керілу</button>
+        <button class="btn" data-mode="capillary">Капиллярлық көтерілу</button>
+        <button class="btn" data-mode="life">Өмірдегі қолданылуы</button>
+      </div>
+      <button id="teacherToggle" class="btn ghost">Мұғалім режимі</button>
+      <button id="theoryToggle" class="btn ghost">Түсіндірме</button>
+    </section>
+
+    <section class="main">
+      <div class="visual-card card">
+        <div class="visual-head">
+          <div>
+            <h2 id="visualTitle" style="margin:0;font-size:22px;">Беттік керілу</h2>
+            <div id="visualSubtitle" class="sub">Сұйық бетінің тартылған қабықша сияқты әсерін бақыла.</div>
+          </div>
+          <div class="inline">
+            <span id="statusChip" class="chip">Бақылау жүріп жатыр</span>
+            <span id="strengthChip" class="chip">Әсер: жоғары</span>
+          </div>
+        </div>
+        <canvas id="simCanvas" width="720" height="420"></canvas>
+        <div id="theoryBox" class="teacher-box hidden">
+          <strong>Қысқа түсіндірме:</strong>
+          <div id="theoryText" class="small-note" style="margin-top:8px;">
+            Беттік керілу — сұйық бетінің молекулалық тартылыстан «жиырылып тұру» қасиеті. Капиллярлық — жіңішке түтіктерде сұйықтың ерекше көтерілуі немесе төмендеуі.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card card">
+        <h2 class="panel-title">Басқару және бақылау</h2>
+        <div class="controls">
+          <!-- 1-режим басқаруы -->
+          <div id="surfaceControls" class="control-box">
+            <h3>Беттік керілу демонстрациясы</h3>
+            <div class="field">
+              <label for="liquidSelect">Сұйық түрі</label>
+              <select id="liquidSelect">
+                <option value="water">Су</option>
+                <option value="soapy">Сабынды су</option>
+                <option value="oil">Май</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dropSize">Тамшы көлемі</label>
+              <div class="range-row">
+                <input id="dropSize" type="range" min="18" max="56" value="30" />
+                <output id="dropSizeOut">30</output>
+              </div>
+            </div>
+            <div class="inline">
+              <button id="placeClipBtn" class="btn primary">Ине/қыстырғышты қою</button>
+              <button id="soapBtn" class="btn orange">Сабын қосу</button>
+              <button id="surfaceResetBtn" class="btn ghost">Қайта бастау</button>
+            </div>
+            <div class="indicator">
+              <span class="muted">Беттік керілу</span>
+              <div class="bar"><div id="surfaceBar" class="fill"></div></div>
+              <strong id="surfaceLabel">Жоғары</strong>
+            </div>
+            <div class="small-note" id="surfaceNote">Алдымен сұйық түрін таңда, сосын инені қойып, сабын қосып көр.</div>
+          </div>
+
+          <!-- 2-режим басқаруы -->
+          <div id="capillaryControls" class="control-box hidden">
+            <h3>Капиллярлық көтерілу демонстрациясы</h3>
+            <div class="field">
+              <label for="capLiquidSelect">Сұйық түрі</label>
+              <select id="capLiquidSelect">
+                <option value="water">Су</option>
+                <option value="soapy">Сабынды су</option>
+                <option value="oil">Май</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="radiusRange">Түтік радиусы</label>
+              <div class="range-row">
+                <input id="radiusRange" type="range" min="3" max="18" value="8" />
+                <output id="radiusOut">8</output>
+              </div>
+            </div>
+            <div class="inline">
+              <button id="capStartBtn" class="btn primary">Демонстрацияны бастау</button>
+              <button id="compareBtn" class="btn">Салыстыру режимі</button>
+              <button id="capResetBtn" class="btn ghost">Қайта бастау</button>
+            </div>
+            <div class="indicator">
+              <span class="muted">Капиллярлық әсер</span>
+              <div class="bar"><div id="capBar" class="fill"></div></div>
+              <strong id="capLabel">Орташа</strong>
+            </div>
+            <div class="info-grid">
+              <div class="info-box">
+                <div class="info-label">Көтерілу биіктігі</div>
+                <div id="riseValue" class="info-value">0</div>
+              </div>
+              <div class="info-box">
+                <div class="info-label">Түтік ені</div>
+                <div id="tubeValue" class="info-value">8</div>
+              </div>
+            </div>
+            <div class="small-note" id="capNote">Түтік неғұрлым жіңішке болса, сұйық соғұрлым жоғары көтеріледі.</div>
+          </div>
+
+          <!-- 3-режим ақпарат панелі -->
+          <div id="lifeControls" class="control-box hidden">
+            <h3>Өмірмен байланыс</h3>
+            <div class="small-note">Төмендегі карточкаларды қарап, құбылысты таңда және қысқа дәлел жаз. Дұрыс жіктелген және сақталған мысалдар төмендегі «Мысалдар банкіне» түседі.</div>
+            <div class="inline" style="margin-top:10px;">
+              <span class="chip">Мақсат: кемінде 5 мысал жинау</span>
+              <span id="savedCountChip" class="chip">Жиналды: 0</span>
+            </div>
+          </div>
+
+          <!-- Бақылау панелі -->
+          <div class="control-box">
+            <h3>Бақылау және түсіндіру</h3>
+            <div class="field">
+              <label for="obs1">Не бақыладың?</label>
+              <textarea id="obs1" placeholder="Қысқа жазыңдар..."></textarea>
+            </div>
+            <div class="field">
+              <label for="obs2">Не өзгерді?</label>
+              <textarea id="obs2" placeholder="Не өзгергенін белгіле..."></textarea>
+            </div>
+            <div class="field">
+              <label for="obs3">Себебі неде?</label>
+              <textarea id="obs3" placeholder="Себебін түсіндір..."></textarea>
+            </div>
+            <div class="field">
+              <label for="obs4">Өмірдегі мысал</label>
+              <textarea id="obs4" placeholder="Өмірден бір мысал жаз..."></textarea>
+            </div>
+          </div>
+
+          <div id="teacherBox" class="teacher-box hidden">
+            <strong>Мұғалім режимі</strong>
+            <div id="teacherText" class="small-note" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Демонстрациялық тапсырмалар</h2>
+      <div class="tasks">
+        <div class="task">
+          <h3>1. Неге ине батпай тұр?</h3>
+          <div class="small-note">Инені/қыстырғышты су бетіне қой. Кейін сабын қосып, не болғанын белгіле.</div>
+          <select id="task1Answer" class="mini-select" style="margin-top:10px;">
+            <option value="">Жауапты таңда</option>
+            <option value="surface">Су беті инені ұстап тұр, сабын қосылса ол әлсірейді</option>
+            <option value="mass">Себебі иненің массасы мүлде жоқ</option>
+            <option value="air">Ауа инені жоғары итереді</option>
+          </select>
+          <div class="footer-actions">
+            <button class="btn" onclick="checkTask(1)">Тексеру</button>
+          </div>
+          <div id="fb1" class="feedback"></div>
+        </div>
+
+        <div class="task">
+          <h3>2. Тамшы неге домалақ?</h3>
+          <div class="small-note">Тамшы көлемін өзгертіп, сұйықты ауыстыр. Ең дұрыс түсіндірмені таңда.</div>
+          <select id="task2Answer" class="mini-select" style="margin-top:10px;">
+            <option value="">Жауапты таңда</option>
+            <option value="gravity">Тек ауырлық әсер етеді</option>
+            <option value="surface">Сұйық беті ауданын азайтуға ұмтылады, сондықтан тамшы домалақтанады</option>
+            <option value="color">Түске байланысты</option>
+          </select>
+          <div class="footer-actions">
+            <button class="btn" onclick="checkTask(2)">Тексеру</button>
+          </div>
+          <div id="fb2" class="feedback"></div>
+        </div>
+
+        <div class="task">
+          <h3>3. Қай түтікте сұйық жоғары көтеріледі?</h3>
+          <div class="small-note">Капиллярлық режимде салыстыруды қос. Сұйық ең жіңішке түтікте қалай көтеріледі?</div>
+          <select id="task3Answer" class="mini-select" style="margin-top:10px;">
+            <option value="">Жауапты таңда</option>
+            <option value="wide">Ең жалпақ түтікте жоғарырақ көтеріледі</option>
+            <option value="thin">Ең жіңішке түтікте жоғарырақ көтеріледі</option>
+            <option value="same">Барлығында бірдей</option>
+          </select>
+          <div class="footer-actions">
+            <button class="btn" onclick="checkTask(3)">Тексеру</button>
+          </div>
+          <div id="fb3" class="feedback"></div>
+        </div>
+
+        <div class="task">
+          <h3>4. Өмірден тап</h3>
+          <div class="small-note">Карточкаларды дұрыс жіктеп, қысқа дәлел жаз. Кемінде 5 мысал сақталсын.</div>
+          <div class="footer-actions">
+            <button class="btn" onclick="checkTask(4)">Тексеру</button>
+          </div>
+          <div id="fb4" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card" id="appsSection">
+      <h2>Өмірдегі қолданылуы — мысал карточкалары</h2>
+      <div class="apps-grid" id="appsGrid"></div>
+    </section>
+
+    <section class="section card">
+      <h2>Мысалдар банкі</h2>
+      <div class="small-note" style="margin-bottom:10px;">Кемінде 5 мысал жина: қай жерде кездеседі, қай құбылыс екенін көрсет, қысқа дәлел жаз.</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">№</th>
+              <th>Қолданылу мысалы</th>
+              <th style="width:170px;">Қай құбылыс?</th>
+              <th>Қысқа дәлел</th>
+            </tr>
+          </thead>
+          <tbody id="bankBody">
+            <tr><td colspan="4" class="muted">Әзірше мысал сақталмады.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Дәлелде</h2>
+      <div class="final-grid">
+        <div class="result-box">
+          <label for="proof1"><strong>1) Неліктен кейбір ұсақ денелер су бетінде батпай тұра алады?</strong></label>
+          <textarea id="proof1" placeholder="2–3 сөйлеммен түсіндір..."></textarea>
+        </div>
+        <div class="result-box">
+          <label for="proof2"><strong>2) Неліктен жіңішке түтікте сұйық жоғарырақ көтеріледі?</strong></label>
+          <textarea id="proof2" placeholder="2–3 сөйлеммен түсіндір..."></textarea>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button id="resultBtn" class="btn primary">Нәтижені шығару</button>
+        <button id="retryBtn" class="btn ghost">Қайта өту</button>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Сенің нәтижең</h2>
+      <div class="final-grid">
+        <div class="result-box">
+          <div class="muted">Жалпы балл</div>
+          <div id="scoreBig" class="result-big">0 / 10</div>
+          <div id="scorePct" class="result-list">0%</div>
+        </div>
+        <div class="result-box">
+          <div class="muted">Қысқа қорытынды</div>
+          <div id="summaryText" class="result-list">Алдымен демонстрацияларды қарап, мысалдар банкін толтыр.</div>
+        </div>
+      </div>
+      <div class="result-list" id="detailText" style="margin-top:12px;"></div>
+    </section>
+  </div>
+
+  <script>
+    // =====================================================
+    //  Негізгі күй айнымалылары
+    // =====================================================
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const state = {
+      mode: 'surface',
+      teacher: false,
+      theory: false,
+      animationId: null,
+      time: 0,
+      surface: {
+        liquid: 'water',
+        dropSize: 30,
+        soapAdded: false,
+        clipPlaced: false,
+        clipY: 214,
+        clipTargetY: 214,
+        floating: true,
+      },
+      capillary: {
+        liquid: 'water',
+        radius: 8,
+        compare: false,
+        running: false,
+        progress: 0,
+      },
+      bank: [],
+      tasks: {1:false,2:false,3:false,4:false}
+    };
+
+    const liquidMap = {
+      water: { name:'Су', tension:0.9, cap:1.0, color:'#4da6ff', dropColor:'#4da6ff' },
+      soapy: { name:'Сабынды су', tension:0.45, cap:0.7, color:'#76d1ff', dropColor:'#76d1ff' },
+      oil: { name:'Май', tension:0.6, cap:0.45, color:'#ffd166', dropColor:'#ffcb55' }
+    };
+
+    const appExamples = [
+      {id:'plant', icon:'🌿', title:'Өсімдікте судың көтерілуі', phenomenon:'capillary', desc:'Өсімдік сабағы мен талшықтары арқылы су жоғары көтеріледі.'},
+      {id:'napkin', icon:'🧻', title:'Майлықтың су сіңіруі', phenomenon:'capillary', desc:'Жіңішке талшықтар арасында су жоғары таралады.'},
+      {id:'ink', icon:'🖋️', title:'Сияның қағазға таралуы', phenomenon:'capillary', desc:'Қағаздың ұсақ саңылаулары сұйықты өзіне тартады.'},
+      {id:'soil', icon:'🪴', title:'Топырақтағы ылғал қозғалысы', phenomenon:'capillary', desc:'Топырақ түйіршіктері арасындағы жіңішке жолдармен ылғал қозғалады.'},
+      {id:'test', icon:'🧪', title:'Медициналық тест-жолақ', phenomenon:'capillary', desc:'Сұйық тест жолағының ішкі арналары бойымен өтеді.'},
+      {id:'wick', icon:'🕯️', title:'Шам майының білтеге көтерілуі', phenomenon:'capillary', desc:'Білтенің талшықтары сұйықты жоғары тартады.'},
+      {id:'glue', icon:'🧴', title:'Бояу/желімнің тар саңылауға енуі', phenomenon:'capillary', desc:'Тар саңылауда сұйық жақсы таралады.'},
+      {id:'hydrophobic', icon:'☔', title:'Су өткізбейтін жабын', phenomenon:'surface', desc:'Тамшылар жайылмай, домалақ күйде оңай сырғиды.'}
+    ];
+
+    // =====================================================
+    //  Интерфейс элементтері
+    // =====================================================
+    const modeButtons = [...document.querySelectorAll('[data-mode]')];
+    const teacherToggle = document.getElementById('teacherToggle');
+    const theoryToggle = document.getElementById('theoryToggle');
+    const theoryBox = document.getElementById('theoryBox');
+    const theoryText = document.getElementById('theoryText');
+    const teacherBox = document.getElementById('teacherBox');
+    const teacherText = document.getElementById('teacherText');
+    const visualTitle = document.getElementById('visualTitle');
+    const visualSubtitle = document.getElementById('visualSubtitle');
+    const statusChip = document.getElementById('statusChip');
+    const strengthChip = document.getElementById('strengthChip');
+
+    const surfaceControls = document.getElementById('surfaceControls');
+    const capillaryControls = document.getElementById('capillaryControls');
+    const lifeControls = document.getElementById('lifeControls');
+
+    const liquidSelect = document.getElementById('liquidSelect');
+    const dropSize = document.getElementById('dropSize');
+    const dropSizeOut = document.getElementById('dropSizeOut');
+    const placeClipBtn = document.getElementById('placeClipBtn');
+    const soapBtn = document.getElementById('soapBtn');
+    const surfaceResetBtn = document.getElementById('surfaceResetBtn');
+    const surfaceBar = document.getElementById('surfaceBar');
+    const surfaceLabel = document.getElementById('surfaceLabel');
+    const surfaceNote = document.getElementById('surfaceNote');
+
+    const capLiquidSelect = document.getElementById('capLiquidSelect');
+    const radiusRange = document.getElementById('radiusRange');
+    const radiusOut = document.getElementById('radiusOut');
+    const capStartBtn = document.getElementById('capStartBtn');
+    const compareBtn = document.getElementById('compareBtn');
+    const capResetBtn = document.getElementById('capResetBtn');
+    const capBar = document.getElementById('capBar');
+    const capLabel = document.getElementById('capLabel');
+    const riseValue = document.getElementById('riseValue');
+    const tubeValue = document.getElementById('tubeValue');
+    const capNote = document.getElementById('capNote');
+    const savedCountChip = document.getElementById('savedCountChip');
+
+    // =====================================================
+    //  Көмекші функциялар
+    // =====================================================
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+    function containsAny(text, arr){
+      const t = (text || '').toLowerCase();
+      return arr.some(x => t.includes(x));
+    }
+
+    function setFeedback(id, text, cls){
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = 'feedback ' + cls;
+    }
+
+    // =====================================================
+    //  Режим ауыстыру
+    // =====================================================
+    function setMode(mode){
+      state.mode = mode;
+      modeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+      surfaceControls.classList.toggle('hidden', mode !== 'surface');
+      capillaryControls.classList.toggle('hidden', mode !== 'capillary');
+      lifeControls.classList.toggle('hidden', mode !== 'life');
+
+      if(mode === 'surface'){
+        visualTitle.textContent = 'Беттік керілу';
+        visualSubtitle.textContent = 'Сұйық бетінің тартылған қабықша сияқты әсерін бақыла.';
+        theoryText.textContent = 'Беттік керілу — сұйық бетіндегі молекулалардың тартылысы әсерінен пайда болатын құбылыс. Ол сұйық бетін ауданын азайтуға ұмтылдырады.';
+        teacherText.innerHTML = '<strong>Дидактикалық мақсат:</strong> оқушы алдымен құбылысты көреді, кейін «неге батпады?» деген сұраққа жауап береді.<br><strong>Сабақта қолдану:</strong> алдымен судағы ине, содан кейін сабын қосып қайта көрсетіңіз.<br><strong>Дұрыс жауап үлгісі:</strong> су бетінің беттік керілуі инені уақытша ұстап тұрады, сабын бұл әсерді әлсіретеді.';
+      } else if(mode === 'capillary'){
+        visualTitle.textContent = 'Капиллярлық көтерілу';
+        visualSubtitle.textContent = 'Түтік неғұрлым жіңішке болса, сұйық соғұрлым жоғарырақ көтеріледі.';
+        theoryText.textContent = 'Капиллярлық құбылыс — сұйықтың жіңішке түтіктерде ерекше көтерілуі немесе таралуы. Түтік тар болған сайын әсер көбірек байқалады.';
+        teacherText.innerHTML = '<strong>Дидактикалық мақсат:</strong> оқушы түтік енін салыстырып, биіктік айырмасын көруі керек.<br><strong>Сабақта қолдану:</strong> бірдей сұйықты әртүрлі жіңішкелік түтіктерде салыстырыңыз.<br><strong>Сұрақ:</strong> «Қай түтікте әсер күштірек? Неге?»';
+      } else {
+        visualTitle.textContent = 'Өмірдегі қолданылуы';
+        visualSubtitle.textContent = 'Құбылысты өмірмен байланыстыр: мысалды таңда, жікте, дәлелде.';
+        theoryText.textContent = 'Күнделікті өмірде беттік керілу мен капиллярлық көптеген жерде кездеседі: өсімдік сабағында, майлықта, қағазда, тест-жолақта, су өткізбейтін жабында.';
+        teacherText.innerHTML = '<strong>Дидактикалық мақсат:</strong> құбылысты тек тәжірибеде емес, өмірлік жағдаятпен байланыстыру.<br><strong>Сабақта қолдану:</strong> оқушыларды карточкаларды жұппен жіктетуге болады.<br><strong>Сұрақ:</strong> «Бұл қай құбылысқа жатады және қандай белгімен дәлелдей аласың?»';
+      }
+      render();
+    }
+
+    modeButtons.forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+
+    teacherToggle.addEventListener('click', () => {
+      state.teacher = !state.teacher;
+      teacherBox.classList.toggle('hidden', !state.teacher);
+      teacherToggle.classList.toggle('active', state.teacher);
+    });
+
+    theoryToggle.addEventListener('click', () => {
+      state.theory = !state.theory;
+      theoryBox.classList.toggle('hidden', !state.theory);
+      theoryToggle.classList.toggle('active', state.theory);
+    });
+
+    // =====================================================
+    //  Беттік керілу режимі
+    // =====================================================
+    liquidSelect.addEventListener('change', e => {
+      state.surface.liquid = e.target.value;
+      if(e.target.value === 'soapy') state.surface.soapAdded = true;
+      else state.surface.soapAdded = false;
+      updateSurfaceState();
+    });
+
+    dropSize.addEventListener('input', e => {
+      state.surface.dropSize = +e.target.value;
+      dropSizeOut.textContent = e.target.value;
+      render();
+    });
+
+    placeClipBtn.addEventListener('click', () => {
+      state.surface.clipPlaced = true;
+      updateSurfaceState();
+    });
+
+    soapBtn.addEventListener('click', () => {
+      state.surface.soapAdded = true;
+      if(state.surface.liquid === 'water') state.surface.liquid = 'soapy';
+      liquidSelect.value = state.surface.liquid;
+      updateSurfaceState();
+    });
+
+    surfaceResetBtn.addEventListener('click', () => {
+      state.surface = { liquid:'water', dropSize:30, soapAdded:false, clipPlaced:false, clipY:214, clipTargetY:214, floating:true };
+      liquidSelect.value = 'water';
+      dropSize.value = 30;
+      dropSizeOut.textContent = '30';
+      updateSurfaceState();
+    });
+
+    function surfaceStrength(){
+      let value = liquidMap[state.surface.liquid].tension;
+      if(state.surface.soapAdded) value *= 0.65;
+      return clamp(value, 0.15, 1);
+    }
+
+    function updateSurfaceState(){
+      const strength = surfaceStrength();
+      const canFloat = strength > 0.5;
+      state.surface.floating = !state.surface.clipPlaced ? true : canFloat;
+      state.surface.clipTargetY = state.surface.clipPlaced ? (canFloat ? 214 : 252) : 214;
+      updateSurfacePanel();
+      render();
+    }
+
+    function updateSurfacePanel(){
+      const s = Math.round(surfaceStrength()*100);
+      surfaceBar.style.width = s + '%';
+      surfaceLabel.textContent = s > 72 ? 'Жоғары' : s > 45 ? 'Орташа' : 'Төмен';
+      if(state.surface.clipPlaced && state.surface.floating){
+        surfaceNote.textContent = 'Жеңіл дене су бетінде тұр. Беттік қабат оны ұстап тұр.';
+      } else if(state.surface.clipPlaced && !state.surface.floating){
+        surfaceNote.textContent = 'Сабын қосылғанда немесе әсер әлсірегенде дене батып кетті.';
+      } else {
+        surfaceNote.textContent = 'Инені немесе қыстырғышты қойып, кейін сабын қосып салыстыр.';
+      }
+      strengthChip.textContent = 'Әсер: ' + surfaceLabel.textContent.toLowerCase();
+      statusChip.textContent = state.surface.clipPlaced ? 'Демонстрация орындалды' : 'Бақылауды баста';
+    }
+
+    // =====================================================
+    //  Капиллярлық режимі
+    // =====================================================
+    capLiquidSelect.addEventListener('change', e => {
+      state.capillary.liquid = e.target.value;
+      updateCapillaryPanel();
+      render();
+    });
+
+    radiusRange.addEventListener('input', e => {
+      state.capillary.radius = +e.target.value;
+      radiusOut.textContent = e.target.value;
+      tubeValue.textContent = e.target.value;
+      updateCapillaryPanel();
+      render();
+    });
+
+    capStartBtn.addEventListener('click', () => {
+      state.capillary.running = true;
+      statusChip.textContent = 'Көтерілу жүріп жатыр';
+    });
+
+    compareBtn.addEventListener('click', () => {
+      state.capillary.compare = !state.capillary.compare;
+      compareBtn.classList.toggle('active', state.capillary.compare);
+      render();
+    });
+
+    capResetBtn.addEventListener('click', () => {
+      state.capillary = { liquid:'water', radius:8, compare:false, running:false, progress:0 };
+      capLiquidSelect.value = 'water';
+      radiusRange.value = 8;
+      radiusOut.textContent = '8';
+      tubeValue.textContent = '8';
+      compareBtn.classList.remove('active');
+      updateCapillaryPanel();
+      render();
+    });
+
+    function capillaryHeight(radius, liquidKey){
+      const coeff = liquidMap[liquidKey].cap;
+      return clamp(Math.round((coeff * 150) / radius), 10, 78);
+    }
+
+    function updateCapillaryPanel(){
+      const h = capillaryHeight(state.capillary.radius, state.capillary.liquid);
+      const pct = clamp(Math.round((h/78)*100), 10, 100);
+      capBar.style.width = pct + '%';
+      capLabel.textContent = h > 48 ? 'Күшті' : h > 25 ? 'Орташа' : 'Әлсіз';
+      riseValue.textContent = Math.round(h * state.capillary.progress) + ' бірлік';
+      strengthChip.textContent = 'Әсер: ' + capLabel.textContent.toLowerCase();
+      statusChip.textContent = state.capillary.compare ? 'Салыстыру белсенді' : 'Капиллярлық бақылау';
+      capNote.textContent = h > 40
+        ? 'Түтік өте жіңішке немесе сұйықта капиллярлық әсер күшті.'
+        : 'Түтік кеңейген сайын көтерілу биіктігі азаяды.';
+    }
+
+    // =====================================================
+    //  Өмірдегі қолданылу карточкалары
+    // =====================================================
+    function renderAppCards(){
+      const grid = document.getElementById('appsGrid');
+      grid.innerHTML = '';
+      appExamples.forEach(example => {
+        const card = document.createElement('div');
+        card.className = 'app-card';
+        card.innerHTML = `
+          <div class="app-icon">${example.icon}</div>
+          <strong>${example.title}</strong>
+          <div class="small-note">${example.desc}</div>
+          <label>Бұл қай құбылыс?</label>
+          <select class="mini-select" id="sel-${example.id}">
+            <option value="">Таңда</option>
+            <option value="surface">Беттік керілу</option>
+            <option value="capillary">Капиллярлық</option>
+          </select>
+          <label>Дәлел</label>
+          <textarea id="proof-${example.id}" placeholder="1–2 сөйлем"></textarea>
+          <button class="btn" onclick="saveExample('${example.id}')">Сақтау</button>
+          <div id="msg-${example.id}" class="small-note"></div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    window.saveExample = function(id){
+      const ex = appExamples.find(x => x.id === id);
+      const selected = document.getElementById('sel-' + id).value;
+      const proof = document.getElementById('proof-' + id).value.trim();
+      const msg = document.getElementById('msg-' + id);
+
+      if(!selected || proof.length < 12){
+        msg.textContent = 'Әуелі құбылысты таңда және қысқа дәлел жаз.';
+        msg.style.color = '#d97706';
+        return;
+      }
+
+      const existing = state.bank.find(item => item.id === id);
+      if(existing){
+        existing.selected = selected;
+        existing.proof = proof;
+      } else {
+        state.bank.push({id, title:ex.title, right:ex.phenomenon, selected, proof});
+      }
+      msg.textContent = 'Мысал банкіне сақталды.';
+      msg.style.color = '#16a34a';
+      updateBankTable();
+    }
+
+    function updateBankTable(){
+      const body = document.getElementById('bankBody');
+      savedCountChip.textContent = 'Жиналды: ' + state.bank.length;
+      if(state.bank.length === 0){
+        body.innerHTML = '<tr><td colspan="4" class="muted">Әзірше мысал сақталмады.</td></tr>';
+        return;
+      }
+      body.innerHTML = state.bank.map((item, i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td>${item.title}</td>
+          <td>${item.selected === 'surface' ? 'Беттік керілу' : 'Капиллярлық'}</td>
+          <td>${item.proof}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =====================================================
+    //  Тапсырмаларды тексеру
+    // =====================================================
+    window.checkTask = function(n){
+      if(n === 1){
+        const ans = document.getElementById('task1Answer').value;
+        if(ans === 'surface'){
+          state.tasks[1] = true;
+          setFeedback('fb1', 'Дұрыс. Сұйық бетінің керілуі жеңіл денені уақытша ұстап тұра алады.', 'ok');
+        } else if(ans){
+          setFeedback('fb1', 'Қайта байқап көр: су бетінің өзіне назар аудар.', 'warn');
+        }
+      }
+      if(n === 2){
+        const ans = document.getElementById('task2Answer').value;
+        if(ans === 'surface'){
+          state.tasks[2] = true;
+          setFeedback('fb2', 'Дұрыс. Сұйық беті ауданын азайтуға ұмтылғанда тамшы домалақтанады.', 'ok');
+        } else if(ans){
+          setFeedback('fb2', 'Ишара: тамшының сыртқы пішіні мен бетінің жиырылуына назар аудар.', 'warn');
+        }
+      }
+      if(n === 3){
+        const ans = document.getElementById('task3Answer').value;
+        if(ans === 'thin'){
+          state.tasks[3] = true;
+          setFeedback('fb3', 'Дұрыс. Ең жіңішке түтікте сұйық жоғарырақ көтеріледі.', 'ok');
+        } else if(ans){
+          setFeedback('fb3', 'Қайта салыстыр: түтік енін азайтқанда биіктік не болды?', 'warn');
+        }
+      }
+      if(n === 4){
+        const correctSaved = state.bank.filter(item => item.selected === item.right && item.proof.length >= 12).length;
+        if(correctSaved >= 5){
+          state.tasks[4] = true;
+          setFeedback('fb4', 'Жақсы. Кемінде 5 мысалды дұрыс жіктеп, дәлел жаздың.', 'ok');
+        } else {
+          setFeedback('fb4', 'Әлі толық емес. Кемінде 5 мысалды дұрыс жіктеп көр. Өмірдегі белгілеріне назар аудар.', 'warn');
+        }
+      }
+    }
+
+    // =====================================================
+    //  Бағалау және нәтиже
+    // =====================================================
+    function evaluate(){
+      const demoScore = [1,2,3,4].filter(i => state.tasks[i]).length; // 4 балл
+
+      const correctSaved = state.bank.filter(item => item.selected === item.right && item.proof.length >= 12).length;
+      let bankScore = 0;
+      if(correctSaved >= 5) bankScore = 3;
+      else if(correctSaved >= 3) bankScore = 2;
+      else if(correctSaved >= 1) bankScore = 1;
+
+      const proof1 = document.getElementById('proof1').value.trim();
+      const proof2 = document.getElementById('proof2').value.trim();
+      let proofScore = 0;
+
+      if(proof1.length >= 25) proofScore += 1;
+      if(proof2.length >= 25) proofScore += 1;
+      if(
+        containsAny(proof1, ['бет', 'керілу', 'тартыл', 'қабықша']) &&
+        containsAny(proof2, ['жіңішке', 'түтік', 'жоғары', 'көтері'])
+      ) proofScore += 1;
+
+      const total = demoScore + bankScore + proofScore;
+      const percent = Math.round(total / 10 * 100);
+
+      const good = [];
+      const review = [];
+      if(demoScore >= 3) good.push('демонстрацияларды жақсы бақыладың');
+      else review.push('демонстрацияларды қайта қарап, өзгерісті нақты белгіле');
+
+      if(bankScore >= 2) good.push('өмірдегі мысалдарды дұрыс байланыстырдың');
+      else review.push('мысалдар банкіне тағы 2–3 дұрыс мысал қос');
+
+      if(proofScore >= 2) good.push('қысқа дәлелің түсінікті');
+      else review.push('қорытындыда «неге?» деген сұраққа анық жауап бер');
+
+      let teacherOpinion = 'Жақсы бастама. Құбылысты өмірмен байланыстырған сайын түсінігің тереңдейді.';
+      if(total >= 9) teacherOpinion = 'Өте жақсы. Сен құбылысты бақылап қана қоймай, оны өмірмен байланыстыра алдың.';
+      else if(total <= 4) teacherOpinion = 'Негізгі идея бар, бірақ бақылаудан кейін қысқа дәлелді нақтылау керек.';
+
+      document.getElementById('scoreBig').textContent = `${total} / 10`;
+      document.getElementById('scorePct').textContent = `${percent}%`;
+      document.getElementById('summaryText').innerHTML = `
+        <strong>Жақсы орындалды:</strong> ${good.length ? good.join(', ') : 'әзірге толық ашылмады'}<br>
+        <strong>Қайта қара:</strong> ${review.length ? review.join(', ') : 'қайта қарауды қажет ететін бөлік аз'}
+      `;
+      document.getElementById('detailText').innerHTML = `
+        <strong>Жиналған мысалдар саны:</strong> ${state.bank.length}.<br>
+        <strong>Мұғалімдік пікір:</strong> ${teacherOpinion}
+      `;
+    }
+
+    document.getElementById('resultBtn').addEventListener('click', evaluate);
+
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      location.reload();
+    });
+
+    // =====================================================
+    //  Сурет салу функциялары
+    // =====================================================
+    function drawBackground(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const grd = ctx.createLinearGradient(0,0,0,canvas.height);
+      grd.addColorStop(0,'#fcfeff');
+      grd.addColorStop(1,'#f3f8ff');
+      ctx.fillStyle = grd;
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+    }
+
+    function drawSurfaceMode(){
+      drawBackground();
+      const waterTop = 206;
+      const liquid = liquidMap[state.surface.liquid];
+      const strength = surfaceStrength();
+
+      // Ыдыс
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeRect(120,86,470,260);
+
+      // Сұйық
+      ctx.fillStyle = liquid.color;
+      ctx.globalAlpha = 0.55;
+      ctx.fillRect(120, waterTop, 470, 140);
+      ctx.globalAlpha = 1;
+
+      // Беттік қабаттың сәл иілуі
+      ctx.beginPath();
+      ctx.moveTo(120, waterTop);
+      const sag = state.surface.clipPlaced && state.surface.floating ? 8 : 2;
+      for(let x=120; x<=590; x+=10){
+        const y = waterTop + Math.sin((x/48)+state.time*1.7) * 1.8 + (state.surface.clipPlaced && Math.abs(x-355)<45 ? sag * Math.cos((x-355)/45) : 0);
+        ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle = '#2b73d6';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Беттік тартылыс стрелкалары
+      ctx.strokeStyle = '#0f4aa3';
+      ctx.fillStyle = '#0f4aa3';
+      for(let x=170; x<=540; x+=55){
+        drawArrow(x, waterTop-18, x-16, waterTop-18, 8);
+        drawArrow(x, waterTop-18, x+16, waterTop-18, 8);
+      }
+
+      // Тамшы
+      const r = state.surface.dropSize;
+      const dropX = 640, dropY = 150;
+      ctx.fillStyle = liquid.dropColor;
+      ctx.beginPath();
+      const roundness = clamp(surfaceStrength()*1.3, 0.35, 1.0);
+      ctx.ellipse(dropX, dropY, r*0.74, r*roundness, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.strokeStyle = '#3277cc';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '15px Arial';
+      ctx.fillText('Тамшы', 620, 105);
+
+      // Қыстырғыш/ине
+      if(state.surface.clipPlaced){
+        state.surface.clipY += (state.surface.clipTargetY - state.surface.clipY) * 0.08;
+        ctx.save();
+        ctx.translate(355, state.surface.clipY);
+        ctx.rotate(-0.05);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-26, 0);
+        ctx.lineTo(26, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(-16, 0, 6, 0, Math.PI*2);
+        ctx.arc(16, 0, 6, 0, Math.PI*2);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#334155';
+        ctx.fillText(state.surface.floating ? 'Қалқып тұр' : 'Батып кетті', 316, 142);
+      }
+
+      // Жазу
+      ctx.fillStyle = '#334155';
+      ctx.font = '15px Arial';
+      ctx.fillText('Сұйық беті', 140, 76);
+      ctx.fillText(liquid.name, 610, 68);
+    }
+
+    function drawCapillaryMode(){
+      drawBackground();
+      const liquid = liquidMap[state.capillary.liquid];
+
+      // Төменгі ыдыс
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(100, 240, 520, 120);
+      ctx.fillStyle = liquid.color;
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(100, 290, 520, 70);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#2b73d6';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(100,290);
+      ctx.lineTo(620,290);
+      ctx.stroke();
+
+      if(!state.capillary.compare){
+        const x = 340;
+        const tubeW = state.capillary.radius * 2.6;
+        const h = capillaryHeight(state.capillary.radius, state.capillary.liquid) * state.capillary.progress;
+        drawTube(x, 90, tubeW, 200, h, liquid.color, true);
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '15px Arial';
+        ctx.fillText('Бір түтік', x-28, 72);
+      } else {
+        const radii = [4, 8, 14];
+        const xs = [220, 360, 500];
+        radii.forEach((r, idx) => {
+          const h = capillaryHeight(r, state.capillary.liquid) * Math.max(state.capillary.progress, 0.82);
+          drawTube(xs[idx], 90, r*2.4, 200, h, liquid.color, true);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '14px Arial';
+          ctx.fillText(`r=${r}`, xs[idx]-12, 72);
+        });
+      }
+
+      // Майлық/өсімдік аналогиясы
+      ctx.fillStyle = '#9ca3af';
+      ctx.fillRect(660, 90, 12, 200);
+      ctx.fillStyle = liquid.color;
+      const wickRise = 30 + liquidMap[state.capillary.liquid].cap * 70 * Math.max(state.capillary.progress, 0.3);
+      ctx.fillRect(660, 290-wickRise, 12, wickRise);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillText('Майлық/талшық', 620, 72);
+    }
+
+    function drawLifeMode(){
+      drawBackground();
+      // Жай баннерлік көрініс
+      ctx.fillStyle = '#eaf3ff';
+      roundRect(ctx, 70, 60, 580, 300, 28, true, false);
+
+      const cards = [
+        ['🌿','Өсімдік'],['🧻','Майлық'],['🖋️','Сия'],['🕯️','Білте']
+      ];
+      cards.forEach((card, i) => {
+        const x = 110 + i*130;
+        ctx.fillStyle = '#ffffff';
+        roundRect(ctx, x, 120, 100, 140, 20, true, false);
+        ctx.font = '38px Arial';
+        ctx.fillStyle = '#1e293b';
+        ctx.fillText(card[0], x+28, 170);
+        ctx.font = '15px Arial';
+        ctx.fillText(card[1], x+16, 214);
+      });
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '18px Arial';
+      ctx.fillText('Төмендегі карточкаларды қарап, құбылысты таңда және қысқа дәлел жаз.', 110, 95);
+      ctx.font = '15px Arial';
+      ctx.fillText('Мақсат: өмірдегі кемінде 5 мысалды дұрыс жинақтау.', 170, 310);
+    }
+
+    function drawTube(cx, topY, width, height, riseHeight, color, openTop){
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(cx-width/2, topY, width, height);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.65;
+      ctx.fillRect(cx-width/2+2, topY+height-riseHeight, width-4, riseHeight);
+      ctx.globalAlpha = 1;
+      if(openTop){
+        ctx.clearRect(cx-width/2+6, topY-2, width-12, 10);
+      }
+    }
+
+    function drawArrow(x1,y1,x2,y2,head){
+      const dx = x2-x1, dy = y2-y1, ang = Math.atan2(dy,dx);
+      ctx.beginPath();
+      ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2,y2);
+      ctx.lineTo(x2-head*Math.cos(ang-Math.PI/6), y2-head*Math.sin(ang-Math.PI/6));
+      ctx.lineTo(x2-head*Math.cos(ang+Math.PI/6), y2-head*Math.sin(ang+Math.PI/6));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke){
+      ctx.beginPath();
+      ctx.moveTo(x+r,y);
+      ctx.arcTo(x+w,y,x+w,y+h,r);
+      ctx.arcTo(x+w,y+h,x,y+h,r);
+      ctx.arcTo(x,y+h,x,y,r);
+      ctx.arcTo(x,y,x+w,y,r);
+      ctx.closePath();
+      if(fill) ctx.fill();
+      if(stroke) ctx.stroke();
+    }
+
+    // =====================================================
+    //  Анимация циклі
+    // =====================================================
+    function animate(){
+      state.time += 0.02;
+      if(state.capillary.running){
+        state.capillary.progress = clamp(state.capillary.progress + 0.02, 0, 1);
+        updateCapillaryPanel();
+      }
+      render();
+      state.animationId = requestAnimationFrame(animate);
+    }
+
+    function render(){
+      if(state.mode === 'surface'){
+        drawSurfaceMode();
+        updateSurfacePanel();
+      } else if(state.mode === 'capillary'){
+        drawCapillaryMode();
+        updateCapillaryPanel();
+      } else {
+        drawLifeMode();
+        statusChip.textContent = 'Мысалдарды жинақта';
+        strengthChip.textContent = 'Мақсат: 5 мысал';
+      }
+    }
+
+    // =====================================================
+    //  Іске қосу
+    // =====================================================
+    function init(){
+      renderAppCards();
+      updateBankTable();
+      updateSurfaceState();
+      updateCapillaryPanel();
+      setMode('surface');
+      animate();
+    }
+
+    init();
+  </script>
+</body>
+</html>
